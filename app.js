@@ -2,6 +2,8 @@ const express = require("express");
 const weekRoutes = require("./routes/weekRoutes");
 const userRoutes = require("./routes/userRoutes");
 const pregnancyRoutes = require("./routes/pregnancyRoutes");
+const growthRoutes = require("./routes/growthRoutes");
+const myChildRoutes = require("./routes/myChildRoutes");
 const cors = require("cors");
 
 // Create the application instance that server.js will start.
@@ -14,6 +16,8 @@ app.use(express.json());
 app.use("/api/v1", weekRoutes);
 app.use("/api/v1", userRoutes);
 app.use("/api/v1", pregnancyRoutes);
+app.use("/api/v1", growthRoutes);
+app.use("/api/v1", myChildRoutes);
 
 // Keep API errors in JSON so frontend forms can show a useful message.
 app.use((error, req, res, next) => {
