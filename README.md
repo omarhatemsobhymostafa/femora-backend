@@ -200,11 +200,15 @@ NEXT_PUBLIC_API_BASE_URL=https://femora-backend-v3hw.onrender.com/api/v1
 | `GET` | `/weeks` | لا | جلب كل الأسابيع |
 | `GET` | `/weeks/:weekNumber` | لا | جلب أسبوع محدد |
 | `PATCH` | `/weeks/:weekNumber` | نعم، admin | تعديل بيانات أسبوع |
+| `GET` | `/growth` | لا | جلب مراحل نمو الطفل العامة |
+| `GET` | `/growth/:id` | لا | جلب مرحلة نمو محددة |
+| `PATCH` | `/growth/:id` | نعم، admin | تعديل بيانات مرحلة نمو الطفل |
 | `POST` | `/create-pregnancy` | نعم | تسجيل حمل |
 | `GET` | `/get-pregnancy` | نعم | جلب حمل المستخدم |
 | `PATCH` | `/update-pregnancy` | نعم | تحديث تاريخ آخر دورة |
 
 `/weeks/:weekNumber` فيه جزء متغير. لما تطلب الأسبوع 12، الرابط الفعلي يكون `/weeks/12` وليس `/weeks/:weekNumber`.
+بيانات `/growth` عامة ومستخدمة في صفحات مراحل نمو الطفل؛ التعديل يقتصر على حسابات `admin`، ويمكنه إنشاء سجل المرحلة عند عدم وجوده.
 
 لا يوجد في المسارات المذكورة endpoint لـ `/logout` أو `/refresh-token` أو CRUD للأطفال. لا تنشئ calls للمسارات دي إلا لو أضفتها للباك إند.
 
