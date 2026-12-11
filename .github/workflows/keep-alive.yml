@@ -15,4 +15,4 @@ jobs:
     steps:
       # Request the configured backend root and fail the job for HTTP errors.
       - name: Ping Femora Backend
-        run: curl -fsS --max-time 60 "https://YOUR-BACKEND.onrender.com/" -o /dev/null
+        run: curl -fsS --max-time 60 "https://femora-backend-v3hw.onrender.com/" -o /dev/null
