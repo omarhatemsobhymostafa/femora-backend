@@ -24,6 +24,18 @@ const getGrowthById = async (req, res) => {
 
 }
 
+const getGrowthByTimeGroup = async (req, res) => {
+    try {
+        const growth = await growthModel.find({ timeGroup: req.params.timeGroup }).lean();
+
+        res.json(growth);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
+
+
 const patchGrowthById = async (req, res) => {
     try {
         const growth = await growthModel.findOneAndUpdate({ id: req.params.id }, req.body, { new: true }).lean();
@@ -39,5 +51,6 @@ const patchGrowthById = async (req, res) => {
 module.exports = {
     getAllGrowth,
     getGrowthById,
-    patchGrowthById
+    patchGrowthById,
+    getGrowthByTimeGroup
 }

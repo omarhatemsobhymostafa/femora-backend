@@ -5,6 +5,7 @@ const growthController = require('../controllers/growthController');
 
 router.get('/growth', growthController.getAllGrowth);
 router.get('/growth/:id', growthController.getGrowthById);
+router.get('/growth/timeGroup/:timeGroup', growthController.getGrowthByTimeGroup);
 router.patch(
     '/growth/:id',
     authController.protect,
