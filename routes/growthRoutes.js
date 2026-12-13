@@ -9,7 +9,7 @@ router.patch(
     '/growth/:id',
     authController.protect,
     authController.restricTo('admin'),
-    growthController.updateGrowthById
+    growthController.patchGrowthById
 );
 
 module.exports = router;
