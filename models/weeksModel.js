@@ -3,24 +3,52 @@ const mongoose = require('mongoose')
 
 // Define the content fields stored for each pregnancy-week record.
 const weeksSchema = new mongoose.Schema({
-    // Identify the pregnancy week and the associated baby-size description.
     weekNumber: {
-        type: String,
-        required: true,
-        unique: true,
-        trim: true
+      type: Number,
+      required: true,
+      unique: true,
+      min: 1,
     },
-    babySize: String,
-
-    // Store descriptions of maternal changes, symptoms, and the baby's development.
-    WhappenInBody: String,
-    sympotyms: String,
-    babyLooks: String,
-
-    // Store the two additional informational options shown for the week.
-    option1: String,
-    option2: String,
-})
+    month: {
+      type: Number,
+      required: true,
+      min: 1,
+    },
+    trimester: {
+      type: Number,
+      required: true,
+      enum: [1, 2, 3],
+    },
+    babySize: {
+      type: String,
+      trim: true,
+    },
+    babyLooks: {
+      type: String,
+      trim: true,
+    },
+    WhappenInBody: {
+      type: String,
+      trim: true,
+    },
+    sympotyms: {
+      type: String,
+      trim: true,
+    },
+    option1: {
+      type: String,
+      trim: true,
+    },
+    option2: {
+      type: String,
+      trim: true,
+    },
+  },
+  {
+    collection: "weeks",
+    timestamps: false,
+  }
+)
 
 // Register the schema as the model used to query the Weeks collection.
 const weeksModel = mongoose.model("Weeks", weeksSchema)
