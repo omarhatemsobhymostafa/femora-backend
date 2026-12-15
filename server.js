@@ -11,12 +11,7 @@ const databaseUrl = process.env.DATABASE_URL;
 async function startServer() {
   try {
     await mongoose.connect(databaseUrl);
-    console.log("Connected to MongoDB");
-
-    // Begin listening only after MongoDB is available.
-    app.listen(PORT, () => {
-      console.log(`Server is running on port ${PORT}`);
-    });
+    console.log("Connected to MongoDB")
   } catch (error) {
     // Do not leave the process running when the required database is unavailable.
     console.error("Failed to connect to MongoDB:", error.message);

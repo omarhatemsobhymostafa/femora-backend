@@ -24,6 +24,7 @@ const getGrowthById = async (req, res) => {
 
 }
 
+
 const getGrowthByTimeGroup = async (req, res) => {
     try {
         const growth = await growthModel.find({ timeGroup: req.params.timeGroup }).lean();

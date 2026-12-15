@@ -2,46 +2,52 @@
 const weeksModel = require('../models/weeksModel');
 
 // Fetch all week documents and return the plain records as JSON.
+
 const getAllWeeks =  async (req , res)=>{
-    // Use lean results because this endpoint only reads and returns the documents.
-    const weeksData = await weeksModel.find().lean();
-    const uniqueWeeks = new Map();
-
-    for (const week of weeksData) {
-        if (week.weekNumber && !uniqueWeeks.has(week.weekNumber)) {
-            uniqueWeeks.set(week.weekNumber, week);
-        }
+    try {
+        const weeks = await weeksModel.find().sort({weekNumber: 1}).lean();
+        res.json(weeks);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
     }
-
-    res.json(
-        [...uniqueWeeks.values()].sort(
-            (first, second) =>
-                Number(first.weekNumber.replace('week_', '')) -
-                Number(second.weekNumber.replace('week_', ''))
-        )
-    );
 }
 
 // Find one week using the number supplied in the URL.
+
 const getWeekByNumber = async (req , res) =>{
-    // Read the route parameter and query the matching week record.
-    const weekNumber = req.params.weekNumber;
-    const weekData = await weeksModel.findOne({weekNumber: weekNumber}).lean();
-    res.json(weekData)
+    try {
+        const weekNumber = req.params.weekNumber;
+        const weekData = await weeksModel.findOne({weekNumber: weekNumber}).lean();
+        res.json(weekData)
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 }
 
 // Edit a week using its URL number and the submitted request body.
-const editWeekByNumber = async (req , res) =>{
-    // Gather the lookup key and update fields from the incoming request.
-    const weekNumber = req.params.weekNumber;
-    const updatedData = req.body;
+const editWeekByNumber = async (req, res) => {
+  try {
+    const { _id, ...updatedData } = req.body;
 
-    // Return the updated record as a plain object rather than a Mongoose document.
-    const updatedWeek = await weeksModel.findOneAndUpdate({weekNumber: weekNumber}, updatedData, {new: true}).lean();
-    res.json(updatedWeek)
-} 
+    const updatedWeek = await weeksModel
+      .findOneAndUpdate({ weekNumber: req.params.weekNumber }, updatedData, {
+        new: true,
+        runValidators: true,
+      })
+      .lean();
 
-// Export handlers so the router can attach them to API endpoints.
+    if (!updatedWeek) {
+      return res.status(404).json({ error: 'Week not found' });
+    }
+
+    res.json(updatedWeek);
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ error: 'weekNumber already exists' });
+    }
+    res.status(error.name === 'ValidationError' ? 400 : 500).json({ error: error.message });
+  }
+};
 module.exports = {
     getAllWeeks,
     getWeekByNumber,
